@@ -4,13 +4,16 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     public InputAction moveAction;
+    public InputAction fireAction;
     public Vector2 moveInput;
     public float speed = 10f;
     public float xRange = 10f;
+    public GameObject projectilePrefab;
 
     void Start()
     {
         moveAction.Enable();
+        fireAction.Enable();
     }
     
     // Update is called once per frame
@@ -26,6 +29,11 @@ public class PlayerController : MonoBehaviour
         if (transform.position.x > xRange)
         {
             transform.position = new Vector3(xRange, transform.position.y, transform.position.z);
+        }
+        if (fireAction.triggered) 
+        {
+            //Launch a prefab projectile from the player
+            Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);
         }
     }
 }
