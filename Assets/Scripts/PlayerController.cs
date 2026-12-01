@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour
     public InputAction fireAction;
     public Vector2 moveInput;
     public float speed = 10f;
-    public float xRange = 10f;
+    public float xRange = 20f;
     public GameObject projectilePrefab;
 
     void Start()
